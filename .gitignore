@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+data/
+models/
+outputs*/
+
+experiments/datasets/
+experiments/plots/
+
+# Agent scratch space — holds full worktree copies of the repo, including
+# notebooks whose outputs were never scrubbed. Never commit it.
+.claude/

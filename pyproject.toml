@@ -1,0 +1,34 @@
+[project]
+name = "roadwear"
+version = "0.1.0"
+description = "Road-damage forecasting: macro factors -> RF -> exponential decay parameters per road segment."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas>=1.1.1",
+    "joblib>=1.4.2",
+    "matplotlib>=3.10.6",
+    "pandas>=2.3.2",
+    "pyarrow>=17.0.0",
+    "rasterio>=1.4.3",
+    "scikit-learn>=1.7.1",
+    "scipy>=1.14",
+    "tqdm>=4.67.1",
+    "openpyxl>=3.1",
+    "xlrd>=2.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roadwear"]

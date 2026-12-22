@@ -1,0 +1,19 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      # The suite is deliberately data-free: it runs on synthetic fixtures that
+      # satisfy roadwear.schema, so CI needs none of the 43 GB of real layers.
+      - run: uv sync
+      - run: uv run pytest -q
